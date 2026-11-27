@@ -449,12 +449,12 @@
             Cantidad de Asistentes
           </label>
 
+          <p class="mb-3 rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-100">
+            Tu confirmación es importante, ya que se tomará en cuenta para contemplarte en el platillo          </p>
+
           <select id="cantidadPersonas" class="w-full px-3 py-2.5 rounded-xl bg-[#2a0808] border border-amber-500/30 text-white focus:outline-none focus:border-amber-400 text-sm">
             <option value="1">1 persona</option>
             <option value="2">2 personas</option>
-            <option value="3">3 personas</option>
-            <option value="4">4 personas</option>
-            <option value="5">5 personas</option>
           </select>
         </div>
 
@@ -726,7 +726,7 @@
     const camposNombres = document.getElementById('camposNombres');
 
     function actualizarCamposNombres() {
-      const cantidad = parseInt(selectCantidad.value, 10);
+      const cantidad = Math.min(2, Math.max(1, parseInt(selectCantidad.value, 10) || 1));
 
       camposNombres.innerHTML = '';
 
